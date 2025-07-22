@@ -162,4 +162,4 @@ Seit Vue 2.6 nutzt man `v-slot` oder `#` statt alter Attribute:
 * Slots können Namen haben (Header, Footer usw.).
 * Scoped Slots geben Kind-Daten an Eltern.
 * Die aktuelle Syntax ist `v-slot` und `#`.
-https://v2.vuejs.org/v2/guide/components-slots[Vue2-Slots-Doku]
+* https://v2.vuejs.org/v2/guide/components-slots[Vue2-Slots-Doku]
