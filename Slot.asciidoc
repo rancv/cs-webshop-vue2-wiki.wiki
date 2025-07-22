@@ -1,0 +1,164 @@
+# Was sind Slots in Vue? 
+
+Stell dir vor, du hast eine Komponente, die ein Paket darstellen soll, und darin willst du jederzeit unterschiedlich Sachen anzeigen. Mal ne Nachricht, mal nen Link, mal was anderes.
+
+In der Komponente schreibst du:
+
+```vue
+<template>
+  <div class="package">
+    <slot></slot>
+  </div>
+</template>
+```
+
+Das `<slot></slot>` ist wie ein Platzhalter.
+
+Jetzt benutzt du die Komponente irgendwo und packst was rein:
+
+```vue
+<Package>
+  <p>Dieses Paket ist für dich!</p>
+</Package>
+```
+
+Dann zeigt die Komponente genau das an, was zwischen `<Package>…</Package>` steht, also `<p>Dieses Paket ist für dich!</p>`.
+
+Ohne Slot würde die Komponente immer dasselbe anzeigen und du könntest den Inhalt nicht von außen steuern.
+
+### Noch simpler:
+
+* Die Komponente hat sozusagen ein „Loch“ (den Slot).
+* Du kannst entscheiden, was da reingesteckt wird.
+* Das macht die Komponente flexibel und wiederverwendbar.
+
+---
+
+## Inhalt gehört zum Elternteil
+
+Wichtig: Alles, was du in den Slot reinpackst, nutzt die Daten von der Eltern-Komponente, nicht von der Kind-Komponente.
+
+**Eltern-Komponente:**
+
+```vue
+<template>
+  <div>
+    <ChildComponent>
+      Hallo {{ userName }}!
+    </ChildComponent>
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return { userName: 'Aman' }
+  }
+}
+</script>
+```
+
+**Kind-Komponente (ChildComponent.vue):**
+
+```vue
+<template>
+  <div>
+    <slot></slot> <!-- Hier erscheint "Hallo Aman!" -->
+  </div>
+</template>
+
+<script>
+export default {
+  data() {
+    return { userName: 'Kind-Daten' } // Wird im Slot ignoriert
+  }
+}
+</script>
+```
+
+Der Slot zeigt immer die Eltern-Daten, nicht die Kind-Daten.
+
+---
+
+## Standard-Inhalt (Fallback)
+
+Du kannst in der Komponente auch Standardtext angeben, falls außen nix reinkommt:
+
+```vue
+<slot>Standardtext</slot>
+```
+
+Dann wird „Standardtext“ angezeigt, wenn kein Inhalt übergeben wurde.
+
+---
+
+## Benannte Slots
+
+Für mehrere Bereiche (z. B. Header, Footer) kannst du Slots Namen geben:
+
+```vue
+<slot name="header"></slot>
+<slot></slot> <!-- Default -->
+<slot name="footer"></slot>
+```
+
+Und beim Verwenden so befüllen:
+
+```vue
+<MyLayout>
+  <template v-slot:header>Header-Text</template>
+  <template v-slot:footer>Footer-Text</template>
+  Normaler Inhalt hier
+</MyLayout>
+```
+
+Oder kürzer mit `#`:
+
+```vue
+<MyLayout>
+  <template #header>Header-Text</template>
+</MyLayout>
+```
+
+---
+
+## Scoped Slots (Kind gibt Daten an Eltern)
+
+Wenn die Kind-Komponente Daten nach außen geben will, benutzt man Scoped Slots.
+
+In der Komponente:
+
+```vue
+<slot v-bind:user="user">Fallback</slot>
+```
+
+Im Elternteil:
+
+```vue
+<template v-slot="{ user }">
+  Hallo {{ user.name }}
+</template>
+```
+
+---
+
+## Neue Syntax (v-slot und Kurzform)
+
+Seit Vue 2.6 nutzt man `v-slot` oder `#` statt alter Attribute:
+
+```vue
+<template v-slot:default>...</template>
+<!-- oder -->
+<template #default="{ user }">{{ user.name }}</template>
+```
+
+---
+
+## Kurz gesagt:
+
+* Slots sind Platzhalter für Inhalte.
+* Eltern geben vor, was reinkommt.
+* Du kannst Standardtext festlegen.
+* Slots können Namen haben (Header, Footer usw.).
+* Scoped Slots geben Kind-Daten an Eltern.
+* Die aktuelle Syntax ist `v-slot` und `#`.
