@@ -62,12 +62,12 @@ npm run serve
 ```
 
 Jetzt läuft dein Projekt unter:
-**[http://localhost:8080/](http://localhost:8080)**
+**[Localhost](http://localhost:8080)**
 
 ---
 
 ## Nützliche Links
 
-* [[Vue 2 Dokumentation](https://v2.vuejs.org/)](https://v2.vuejs.org/)
-* [[Vue Router Guide](https://router.vuejs.org/)](https://router.vuejs.org/)
-* [[Vue CLI Dokumentation](https://cli.vuejs.org/)](https://cli.vuejs.org/)
+* [Vue 2 Dokumentation](https://v2.vuejs.org/)
+* [Vue Router Guide](https://router.vuejs.org/)
+* [Vue CLI Dokumentation](https://cli.vuejs.org/)
