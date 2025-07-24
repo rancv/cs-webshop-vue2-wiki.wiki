@@ -110,4 +110,4 @@ Mit Vuex weiß jede Komponente zuverlässig, was gerade Sache ist – z. B. be
 
 ---
 
-Wenn du magst, kann ich dir auch noch ein Diagramm oder eine einfache Zeichnung machen, wie Daten durch Vuex fließen.
+[Vuex](https://v3.vuex.vuejs.org/#what-is-a-state-management-pattern)
